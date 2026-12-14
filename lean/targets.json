@@ -9,5 +9,35 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-222834-121C-MittagLefflerFirstPositiveZeroHasMinimumModulus",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "8176da44d299b257960a1c593c21157afcb1fa45802f062059ef553b3b5ef13d",
+      "source": {
+        "revision": "b98d910f75f6e486cf00183ef9b3d332f2a1ccd9",
+        "path": "README.md",
+        "sha256": "0130008bcd46ec66c01dbff7455b49d830ed2a10cc882af22b4c932c9e02dc33",
+        "authors": [
+          "Yulong Li",
+          "Rachel Morgan",
+          "Michael Siegrist"
+        ],
+        "locator": "Section Six, the paragraph after the statement of Theorem Six dot Three and before its proof, on page forty of the PDF.",
+        "prior_credit": "Li, Morgan and Siegrist pose the minimum-modulus question and establish the existence and ordering of the first positive real zeros. A subsequent source review derives a negative answer from the signs of the power series coefficients."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every real $\\alpha$ with $1<\\alpha<2$, let $\\lambda_{\\alpha-2}$ be the smallest positive real zero of $F_\\alpha$. Does $\\lambda_{\\alpha-2}\\leq |z|$ hold for every $z\\in\\mathbb C$ satisfying $F_\\alpha(z)=0$?",
+          "title": "Li, Morgan and Siegrist’s Question on the Least Modulus of a Mittag–Leffler Zero",
+          "value": "The question asks whether the first positive real zero controls the distance from the origin to the complex zero set of an entire function arising in fractional differential equations."
+        },
+        "zh": {
+          "statement": "对每个满足 $1<\\alpha<2$ 的实数 $\\alpha$，令 $\\lambda_{\\alpha-2}$ 为 $F_\\alpha$ 的最小正实零点。对每个满足 $F_\\alpha(z)=0$ 的 $z\\in\\mathbb C$，是否都有 $\\lambda_{\\alpha-2}\\leq |z|$？",
+          "title": "李、摩根和西格里斯特关于米塔格–莱夫勒函数最小模零点的问题",
+          "value": "这个问题考察分数阶微分方程中出现的一类整函数，问它的最小正实零点能否确定原点到复零点集合的距离。"
+        }
+      }
+    }
+  }
 }
