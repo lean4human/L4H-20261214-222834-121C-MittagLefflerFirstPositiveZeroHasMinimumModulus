@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Both endpoints are excluded. The paper’s general definition in Eq. (26) allows Re(α) > 0.",
+      "clause": "parameter-range",
+      "conclusion": "For each admissible α the proposition asks whether the least positive real zero has least modulus.",
+      "definitions": "The parameter domain is the real open interval (1, 2).",
+      "dependencies": "Theorem 6.3, paper.txt lines 2569–2581. Theorem 6.2 uses the same range.",
+      "hypotheses": "The strict inequalities 1 < α and α < 2 are the two antecedents in Lean and the restriction in both README questions.",
+      "nonvacuity": "The parameter interval contains 3/2.",
+      "quantifiers": "Theorem 6.3 fixes an arbitrary real α. README.md line 5 says “For every real”, and Target.lean line 4 universally quantifies over ℝ.",
+      "scope_and_credit": "The paper authors specify the question’s range in Section 6. README.md lines 5, 13 and 29 agree.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0 the Gamma argument α−2 lies in (−1, 0). At n ≥ 1 it is α(n+1)−2 > 0. Both ranges avoid Gamma poles. At z = 0 the constant term is 1/Γ(α−2) ≠ 0.",
+      "clause": "mittag-leffler-series",
+      "conclusion": "The specialized paper function, the KaTeX display and the Lean function have the same coefficients, input sign and complex domain.",
+      "definitions": "Eq. (26) with β = α−2 and input −z gives E_{α,α−2}(−z) = Σ_{n≥0}(−z)^n/Γ(αn+α−2). README.md line 14 displays it. Target.lean lines 5–7 express it as a complex tsum with Complex.Gamma at the complex embedding of the real argument.",
+      "dependencies": "Eq. (26) and the following entire-function statement, paper.txt lines 2352–2367. The frozen declaration imports Mathlib for the real and complex operations, Gamma and tsum.",
+      "hypotheses": "The range 1 < α < 2 implies Re(α) > 0, as required for Eq. (26).",
+      "nonvacuity": "The entire power series converges absolutely at each complex z, so tsum expresses its sum. The nonzero constant term makes the function nontrivial.",
+      "quantifiers": "For each admissible α, f is defined for every complex z. The index ranges over the naturals starting at 0.",
+      "scope_and_credit": "The series is the authors’ Eq. (26) specialized to the function in their question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The strict guard excludes zero and negative real numbers. The embedding ℝ → ℂ evaluates the same f used for complex zeros.",
+      "clause": "positive-real-zero",
+      "conclusion": "The witness is strictly positive and lies in the zero set of the specialized function.",
+      "definitions": "README.md line 5 calls λ_{α−2} a positive real zero. The conditions 0 < p and f (p : ℂ) = 0 give this meaning to the Lean witness.",
+      "dependencies": "Theorem 6.2, paper.txt lines 2468–2471, and the proof of Theorem 6.3, lines 2588–2590. README.md line 15 records existence.",
+      "hypotheses": "The witness is inside the scope of the strict bounds and the definition of f.",
+      "nonvacuity": "Theorem 6.2 gives a positive real zero for every admissible α, and the opening of the proof of Theorem 6.3 cites this existence.",
+      "quantifiers": "For each admissible α, Target.lean line 8 requires a single real witness p whose properties are conjoined.",
+      "scope_and_credit": "Credit for positive-real-zero existence belongs to the paper authors under Theorem 6.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The comparison is non-strict and includes x = p. The positivity guard excludes every x ≤ 0.",
+      "clause": "least-positive-real-zero",
+      "conclusion": "The minimum is attained at p. Antisymmetry uniquely identifies p with λ_{α−2}.",
+      "definitions": "Theorem 6.3 defines λ_β as the infimum of the positive real zeros of E_{α,β}(−z) and identifies it as the first positive real zero. Here β = α−2, as in README.md line 5.",
+      "dependencies": "Theorem 6.3, paper.txt lines 2569–2582 and 2588–2590, through Theorem 6.2 and Eq. (26).",
+      "hypotheses": "Together with the preceding conjuncts, p belongs to the positive real zero set and is a lower bound for it.",
+      "nonvacuity": "Theorem 6.2 supplies a nonempty set. The opening proof of Theorem 6.3 uses discreteness of the zeros of the nontrivial entire function to justify the minimum.",
+      "quantifiers": "Target.lean line 9 compares the same p with every real x satisfying x > 0 and f (x : ℂ) = 0.",
+      "scope_and_credit": "The paper authors establish well-definedness and compare the first positive real zeros of three parameter choices in Theorem 6.3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality is allowed, including z = p and any tied root. Negative real and nonreal zeros are included in the quantifier.",
+      "clause": "all-complex-zeros",
+      "conclusion": "The final conjunct is λ_{α−2} ≤ |z| for every complex zero. A proof answers yes throughout the interval. An admissible α and a zero of strictly smaller modulus answer no.",
+      "definitions": "The modulus |z| is the complex norm ‖z‖. The witness p embeds as a complex root with modulus p because p > 0.",
+      "dependencies": "The “Before proceeding” paragraph, paper.txt lines 2582–2586, with the definition and existence from Theorems 6.3 and 6.2.",
+      "hypotheses": "The comparison uses the least positive real witness and the sole condition f z = 0 on a complex candidate.",
+      "nonvacuity": "The complex zero set contains the positive real witness. Thus the comparison ranges over a nonempty set and a true comparison attains its minimum there.",
+      "quantifiers": "The paragraph after Theorem 6.3 asks about all complex zeros. README.md line 5 quantifies over every complex z satisfying Fα(z) = 0. Target.lean line 10 has the same universal implication.",
+      "scope_and_credit": "The paper authors expressly pose the least-modulus question for β = α−2. The neighboring parameter cases and Conjecture 6.1 concern other claims.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "53bec85100a5194a6ccefc6cb90423db1ed377cd7db78abd8bcfa099aee5defc",
+  "repository": "lean4human/L4H-20261214-222834-121C-MittagLefflerFirstPositiveZeroHasMinimumModulus",
+  "reviewer_operation": "site-review-DH7JkrJwEPEhI7_82XpLNxadk9DyAXPgLXVWE7n2MhU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Section 6, PDF page 40, expressly raises the least-modulus question for β = α−2 in the paragraph after Theorem 6.3 and before its proof (paper.txt lines 2582–2586). Eq. (26) on PDF page 36 supplies the entire series, Theorem 6.2 on page 38 provides a positive real root, and Theorem 6.3 on pages 39–40 specifies the range and first positive real root. The Lean conjuncts first identify that root and then compare it with every complex zero, which establishes correspondence in both directions. The ordering in Theorem 6.3 and the sign-changing second-derivative zero in Conjecture 6.1 are separate claims. The English and Chinese questions in README.md lines 5 and 29 use the same seven inline math fragments. The display in line 14 uses balanced KaTeX delimiters and braces. Its parameters, negative input, starting index, Gamma argument and complex domain agree with Eq. (26) specialized to the target and with Target.lean. This is a static check of the source markup. README.md lines 17–25 credit Li, Morgan and Siegrist with posing the question and credit Theorems 6.2 and 6.3 with existence and ordering of first positive real zeros. The README records predecessor b98d910f75f6e486cf00183ef9b3d332f2a1ccd9. The prior review records the earlier negative-answer attribution. The current topic text credits the paper’s question and established results. The literal Lean text and SHA-256 from the prior review both match the current target. The credit comparison uses the current frozen README and the prior review’s account of the earlier attribution. The predecessor README is unavailable in the supplied files. The exact Target.lean SHA-256 is 8176da44d299b257960a1c593c21157afcb1fa45802f062059ef553b3b5ef13d.\n\nLiteral README.md lines 19–25 follow.\nAuthors: Yulong Li, Rachel Morgan, Michael Siegrist\n\nLocation: Section Six, the paragraph after the statement of Theorem Six dot Three and before its proof, on page forty of the PDF.\n\nLi, Morgan and Siegrist posed the least-modulus question. Theorems 6.2 and 6.3 establish the existence and ordering of the first positive real zeros.\n\nPrevious manuscript commit: `b98d910f75f6e486cf00183ef9b3d332f2a1ccd9`",
+  "source_digest": "bd20c1d2f3eab8ad12ac61bafc872b46a6477b881abb3fd456ffe9acbefed9c3",
+  "target_id": "proposition"
+}

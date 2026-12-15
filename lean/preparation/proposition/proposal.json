@@ -1,0 +1,101 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every real $\\alpha$ with $1<\\alpha<2$",
+      "id": "parameter-range",
+      "lean_fragment": "∀ α : ℝ, 1 < α → α < 2 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$F_\\alpha(z)=E_{\\alpha,\\alpha-2}(-z)=\\sum_{n=0}^{\\infty}\\frac{(-z)^n}{\\Gamma(\\alpha n+\\alpha-2)},\\qquad z\\in\\mathbb C.$$",
+      "id": "mittag-leffler-series",
+      "lean_fragment": "    let f : ℂ → ℂ := fun z =>\n      tsum (fun n : ℕ =>\n        (-z) ^ n / Complex.Gamma (Complex.ofReal (α * (n : ℝ) + (α - 2))))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $\\lambda_{\\alpha-2}$ be the smallest positive real zero of $F_\\alpha$.",
+      "id": "positive-real-zero",
+      "lean_fragment": "∃ p : ℝ, 0 < p ∧ f (p : ℂ) = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the smallest positive real zero of $F_\\alpha$",
+      "id": "least-positive-real-zero",
+      "lean_fragment": "(∀ x : ℝ, 0 < x → f (x : ℂ) = 0 → p ≤ x)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does $\\lambda_{\\alpha-2}\\leq |z|$ hold for every $z\\in\\mathbb C$ satisfying $F_\\alpha(z)=0$?",
+      "id": "all-complex-zeros",
+      "lean_fragment": "(∀ z : ℂ, f z = 0 → p ≤ ‖z‖)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-69650ebad22af87e652e1b2c3ec39d289c8dc89e",
+  "reading": {
+    "en": {
+      "contribution": "The target asks whether the least positive real zero of the indicated Mittag–Leffler function has minimum modulus among all complex zeros for every allowed real parameter. The paper establishes existence of the least positive real zero.",
+      "credit": "Yulong Li, Rachel Morgan and Michael Siegrist posed the question in Section 6 on PDF page 40, between the statement and proof of Theorem 6.3. Theorems 6.2 and 6.3 supply existence and ordering of the first positive real zeros.",
+      "motivation": "Section 6 uses concavity results for fractional differential equations to study positive real zeros of Mittag–Leffler functions and asks how the first such zero compares with the full complex zero set.",
+      "statement": "For every real $\\alpha$ with $1<\\alpha<2$, let $\\lambda_{\\alpha-2}$ be the smallest positive real zero of $F_\\alpha$. Does $\\lambda_{\\alpha-2}\\leq |z|$ hold for every $z\\in\\mathbb C$ satisfying $F_\\alpha(z)=0$?",
+      "title": "Li, Morgan and Siegrist’s Question on the Least Modulus of a Mittag–Leffler Zero"
+    },
+    "zh": {
+      "contribution": "该命题询问在原文指定的参数范围内，所考察的米塔格–莱夫勒函数的最小正实零点，是否也是全体复零点中模最小的一个。原论文证明了该正实零点的存在性。",
+      "credit": "Yulong Li、Rachel Morgan 和 Michael Siegrist 在论文第 6 节定理 6.3 的陈述与证明之间（PDF 第 40 页）提出该问题。定理 6.2 和 6.3 给出首个正实零点的存在性及其排序。",
+      "motivation": "论文第 6 节利用分数阶微分方程的凹凸性研究 Mittag–Leffler 函数的正实零点，并提出首个正实零点与全体复零点的模之间的比较问题。",
+      "statement": "对每个满足 $1<\\alpha<2$ 的实数 $\\alpha$，令 $\\lambda_{\\alpha-2}$ 为 $F_\\alpha$ 的最小正实零点。对每个满足 $F_\\alpha(z)=0$ 的 $z\\in\\mathbb C$，是否都有 $\\lambda_{\\alpha-2}\\leq |z|$？",
+      "title": "李、摩根和西格里斯特关于米塔格–莱夫勒函数最小模零点的问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-222834-121C-MittagLefflerFirstPositiveZeroHasMinimumModulus",
+  "review_scope": {
+    "boundary_cases": "The interval excludes 1 and 2. The Gamma arguments avoid poles at every included index. Zero is excluded as a positive witness and Fα(0) ≠ 0. The modulus inequality permits ties.",
+    "correspondence": {
+      "conclusion": "The same least positive real zero is at most the modulus of every complex zero. A negative answer is equivalent to a strictly smaller-modulus root at some admissible α.",
+      "correspondence": "The paper supplies λ_{α−2} for every admissible α. An affirmative answer supplies the Lean witness p = λ_{α−2}. Conversely, the first three conditions on any Lean witness make p that same minimum, and its final condition gives the paper’s inequality.",
+      "definitions": "Eq. (26) specializes to Fα(z) = E_{α,α−2}(−z). Theorem 6.3 defines the first positive real zero λ_{α−2}. The complex norm ‖z‖ is the modulus.",
+      "hypotheses": "The range is real 1 < α < 2. A root compared for the positive-real minimum is real and strictly positive. A root compared by modulus is complex.",
+      "reviewer": "site-review-DH7JkrJwEPEhI7_82XpLNxadk9DyAXPgLXVWE7n2MhU",
+      "scope": "Static comparison of the supplied paper, README, frozen Lean and prior independent review. The disposition concerns correspondence between the question and the target. The English and Chinese questions in README.md lines 5 and 29 use the same seven inline math fragments. The display in line 14 uses balanced KaTeX delimiters and braces. Its parameters, negative input, starting index, Gamma argument and complex domain agree with Eq. (26) specialized to the target and with Target.lean. This is a static check of the source markup.",
+      "source_statement": "For every real α with 1 < α < 2, let Fα(z) = E_{α,α−2}(−z) = Σ_{n=0}^∞ (−z)^n/Γ(αn+α−2) for z ∈ ℂ, and let λ_{α−2} be its least positive real zero. Does λ_{α−2} ≤ |z| hold for every z ∈ ℂ with Fα(z) = 0?"
+    },
+    "dependencies": "Section 6 Eq. (26) and its entire-function statement supply the series. Theorem 6.2 supplies positive-real existence. Theorem 6.3 defines the minimum and establishes its well-definedness at the start of the proof. Target.lean imports Mathlib.",
+    "domains": "α, the witness p and the positive-real comparison variable x lie in ℝ. The function and all-zero comparison use ℂ. The series index lies in ℕ, starting at 0.",
+    "nonvacuity": "Admissible α exist. Theorem 6.2 and the opening proof of Theorem 6.3 supply an attained positive-real minimum for each α, and that root belongs to the complex zero set.",
+    "preparer": "site-publication-69650ebad22af87e652e1b2c3ec39d289c8dc89e",
+    "reviewer": "site-review-DH7JkrJwEPEhI7_82XpLNxadk9DyAXPgLXVWE7n2MhU",
+    "source_sha256": "bd20c1d2f3eab8ad12ac61bafc872b46a6477b881abb3fd456ffe9acbefed9c3",
+    "target_digest": "8176da44d299b257960a1c593c21157afcb1fa45802f062059ef553b3b5ef13d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Yulong Li",
+      "Rachel Morgan",
+      "Michael Siegrist"
+    ],
+    "locator": "Section Six, the paragraph after the statement of Theorem Six dot Three and before its proof, on page forty of the PDF.",
+    "path": "README.md",
+    "prior_credit": "Li, Morgan and Siegrist posed the least-modulus question. Theorems 6.2 and 6.3 establish the existence and ordering of the first positive real zeros.",
+    "revision": "69650ebad22af87e652e1b2c3ec39d289c8dc89e",
+    "sha256": "bd20c1d2f3eab8ad12ac61bafc872b46a6477b881abb3fd456ffe9acbefed9c3"
+  },
+  "source_digest": "bd20c1d2f3eab8ad12ac61bafc872b46a6477b881abb3fd456ffe9acbefed9c3",
+  "sources": {
+    "README.md": {
+      "sha256": "bd20c1d2f3eab8ad12ac61bafc872b46a6477b881abb3fd456ffe9acbefed9c3"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ α : ℝ, 1 < α → α < 2 →\n    let f : ℂ → ℂ := fun z =>\n      tsum (fun n : ℕ =>\n        (-z) ^ n / Complex.Gamma (Complex.ofReal (α * (n : ℝ) + (α - 2))))\n    ∃ p : ℝ, 0 < p ∧ f (p : ℂ) = 0 ∧\n      (∀ x : ℝ, 0 < x → f (x : ℂ) = 0 → p ≤ x) ∧\n      (∀ z : ℂ, f z = 0 → p ≤ ‖z‖)\n",
+    "state": "preparing",
+    "target_digest": "8176da44d299b257960a1c593c21157afcb1fa45802f062059ef553b3b5ef13d"
+  },
+  "target_id": "proposition"
+}
