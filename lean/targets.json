@@ -15,16 +15,16 @@
       "state": "preparing",
       "target_digest": "8176da44d299b257960a1c593c21157afcb1fa45802f062059ef553b3b5ef13d",
       "source": {
-        "revision": "b98d910f75f6e486cf00183ef9b3d332f2a1ccd9",
+        "revision": "69650ebad22af87e652e1b2c3ec39d289c8dc89e",
         "path": "README.md",
-        "sha256": "0130008bcd46ec66c01dbff7455b49d830ed2a10cc882af22b4c932c9e02dc33",
+        "sha256": "bd20c1d2f3eab8ad12ac61bafc872b46a6477b881abb3fd456ffe9acbefed9c3",
         "authors": [
           "Yulong Li",
           "Rachel Morgan",
           "Michael Siegrist"
         ],
         "locator": "Section Six, the paragraph after the statement of Theorem Six dot Three and before its proof, on page forty of the PDF.",
-        "prior_credit": "Li, Morgan and Siegrist pose the minimum-modulus question and establish the existence and ordering of the first positive real zeros. A subsequent source review derives a negative answer from the signs of the power series coefficients."
+        "prior_credit": "Li, Morgan and Siegrist posed the least-modulus question. Theorems 6.2 and 6.3 establish the existence and ordering of the first positive real zeros."
       },
       "reading": {
         "en": {
